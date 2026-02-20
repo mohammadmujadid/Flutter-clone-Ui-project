@@ -1,0 +1,243 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(const FlipkartClone());
+
+class FlipkartClone extends StatelessWidget {
+  const FlipkartClone({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const MainScreen(),
+    );
+  }
+}
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  int _selectedIndex = 0;
+
+  // Placeholder for different pages
+  final List<Widget> _pages = [
+    const HomePage(),
+    const Center(child: Text('Video/Play Page')),
+    const Center(child: Text('Categories Page')),
+    const Center(child: Text('Account Page')),
+    const Center(child: Text('Cart Page')),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.blue[800],
+        unselectedItemColor: Colors.grey,
+        onTap: (index) => setState(() => _selectedIndex = index),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.play_circle_outline), label: 'Play'),
+          BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'Categories'),
+          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Account'),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart_outlined), label: 'Cart'),
+        ],
+      ),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              // 1. Orange Header Section
+              Container(
+                color: Colors.orange[900],
+                padding: const EdgeInsets.all(12.0),
+                child: Column(
+                  children: [
+                    // Top Logo and Shortcut Icons
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _topShortcut('Flipkart', Icons.flash_on, Colors.yellow),
+                        _topShortcut('Loans', Icons.account_balance_wallet, Colors.white),
+                        _topShortcut('Travel', Icons.flight, Colors.white),
+                        _topShortcut('Grocery', Icons.shopping_basket, Colors.white),
+                      ],
+                    ),
+                    const SizedBox(height: 15),
+                    // Address and Coins
+                    Row(
+                      children: [
+                        const Icon(Icons.home, color: Colors.white, size: 18),
+                        const SizedBox(width: 8),
+                        const Expanded(
+                          child: Text(
+                            "HOME 4-104(SPC), Sanghi Nagar...",
+                            style: TextStyle(color: Colors.white, fontSize: 13),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: Colors.black26,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Row(
+                            children: [
+                              Icon(Icons.stars, color: Colors.yellow, size: 16),
+                              SizedBox(width: 4),
+                              Text("86", style: TextStyle(color: Colors.white)),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    // Search Bar
+                    TextField(
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: Colors.white,
+                        prefixIcon: const Icon(Icons.search, color: Colors.grey),
+                        hintText: "Search for products",
+                        suffixIcon: const Icon(Icons.camera_alt_outlined, color: Colors.grey),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide.none,
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // 2. Horizontal Category Icons
+              Container(
+                height: 90,
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    _categoryIcon('For You', Icons.local_offer, true),
+                    _categoryIcon('Fashion', Icons.checkroom, false),
+                    _categoryIcon('Mobiles', Icons.smartphone, false),
+                    _categoryIcon('Beauty', Icons.face, false),
+                    _categoryIcon('Electronics', Icons.laptop, false),
+                  ],
+                ),
+              ),
+
+              // 3. Main Promotion Banner
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    height: 180,
+                    width: double.infinity,
+                    color: Colors.blue[100],
+                    child: Center(child: Text("REPUBLIC DAY SALE\nUP TO 60% OFF", 
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.blue[900]))),
+                  ),
+                ),
+              ),
+
+              // 4. "Still looking for these?" Section
+              Container(
+                padding: const EdgeInsets.all(16),
+                color: Colors.green[50],
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "Mohammad, still looking for these?",
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 150,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          _recentItemCard("Mobiles", Icons.phone_android),
+                          _recentItemCard("Beds", Icons.bed),
+                          _recentItemCard("Sweaters", Icons.accessibility_new),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _topShortcut(String label, IconData icon, Color color) {
+    return Column(
+      children: [
+        CircleAvatar(backgroundColor: Colors.white, child: Icon(icon, color: Colors.blue)),
+        const SizedBox(height: 4),
+        Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
+      ],
+    );
+  }
+
+  Widget _categoryIcon(String label, IconData icon, bool isSelected) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 15),
+      child: Column(
+        children: [
+          Icon(icon, size: 30, color: isSelected ? Colors.orange : Colors.grey[700]),
+          const SizedBox(height: 5),
+          Text(label, style: TextStyle(fontSize: 12, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+          if (isSelected) Container(height: 2, width: 40, color: Colors.orange, margin: const EdgeInsets.only(top: 4)),
+        ],
+      ),
+    );
+  }
+
+  Widget _recentItemCard(String title, IconData icon) {
+    return Container(
+      width: 120,
+      margin: const EdgeInsets.only(right: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 50, color: Colors.grey),
+          const SizedBox(height: 10),
+          Text(title),
+        ],
+      ),
+    );
+  }
+}
